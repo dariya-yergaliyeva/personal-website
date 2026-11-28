@@ -27,8 +27,16 @@ English (`/en/`). Deployed by FTP as plain files on InfinityFree (Apache).
 - Plain HTML5 + one CSS file + vanilla JS only. NO frameworks, NO build step,
   NO npm dependencies in the site itself, NO external requests (no CDNs, no web
   fonts, no analytics, no cookies). System font stack only.
-- UTF-8 everywhere. Relative paths in `/en/`, `/ru/`, `/kk/` pages; absolute
-  `/assets/...` paths only in `/404.html` (it is served from any URL).
+- UTF-8 everywhere. Root-absolute paths (`/assets/...`, `/en/...`) in all pages,
+  so the same markup works from any folder and from `/404.html`. `hreflang`
+  links use full URLs (`https://24b031743.freedev.app/<lang>/<page>.html`).
+- Russian and Kazakh pages are generated from the English templates with the
+  owner-approved translations only; never translate on your own.
+- Contact email (dariya.yergaliyeva.site@gmail.com) is written out on purpose in
+  /en/, /ru/, /kk/ contact.html (visible text, form action, copy button) and in
+  assets/js/form.js. When it changes, update all four files in one commit.
+- Mobile menu: links stay visible without JavaScript; `nav.js` adds the `js`
+  class and shows the menu button.
 - No inline styles, no inline scripts, no `innerHTML` with user input.
 - All three languages must stay in sync: same pages, same structure, same keys
   in the i18n files. Any new page appears in all three languages at once.

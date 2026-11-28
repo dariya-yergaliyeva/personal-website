@@ -1,4 +1,4 @@
-/* Mobile navigation: menu button toggles nav and language panels. */
+/* Mobile navigation: menu button toggles the navigation panel. */
 (function () {
   "use strict";
 
@@ -6,6 +6,9 @@
     var nav = document.querySelector(".site-nav");
     var button = document.querySelector(".menu-button");
     if (!nav || !button) return;
+
+    document.documentElement.classList.add("js");
+    button.hidden = false;
 
     var menuLabel = "Open menu";
     var closeLabel = "Close menu";
@@ -19,13 +22,12 @@
     }
 
     var list = nav.querySelector(".site-nav__list");
-    var langSwitch = document.querySelector(".lang-switch");
 
     function setExpanded(expanded) {
       button.setAttribute("aria-expanded", expanded ? "true" : "false");
       button.setAttribute("aria-label", expanded ? closeLabel : menuLabel);
       if (list) list.classList.toggle("is-open", expanded);
-      if (langSwitch) langSwitch.classList.toggle("is-open", expanded);
+      nav.classList.toggle("is-open", expanded);
     }
 
     button.addEventListener("click", function () {

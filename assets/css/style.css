@@ -259,6 +259,8 @@ li { margin-bottom: var(--space-1); }
   color: var(--color-accent);
 }
 
+.menu-button[hidden] { display: none; }
+
 .menu-button__icon--open { display: block; }
 .menu-button__icon--close { display: none; }
 
@@ -269,14 +271,18 @@ li { margin-bottom: var(--space-1); }
 
 @media (max-width: 1023.98px) {
   .site-header__inner { flex-wrap: wrap; }
-  .site-nav { position: relative; }
+  .site-nav { position: relative; flex-wrap: wrap; }
+
+  /* Without JavaScript the links stay visible; with JavaScript they become a dropdown */
+  .site-nav__list { display: flex; flex-wrap: wrap; }
+  .js .site-nav__list:not(.is-open) { display: none; }
 
   .site-nav__list.is-open {
     display: flex;
     flex-direction: column;
     position: absolute;
     top: calc(100% + var(--space-2));
-    right: 0;
+    left: 0;
     z-index: 50;
     min-width: 240px;
     padding: var(--space-2);
@@ -286,21 +292,6 @@ li { margin-bottom: var(--space-1); }
     box-shadow: 0 8px 24px rgba(31, 35, 40, 0.08);
   }
 
-  .lang-switch.is-open {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    position: absolute;
-    top: calc(100% + var(--space-2) + 336px);
-    right: 0;
-    z-index: 49;
-    min-width: 240px;
-    padding: var(--space-2);
-    background: var(--color-bg);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
-    box-shadow: 0 8px 24px rgba(31, 35, 40, 0.08);
-  }
 }
 
 /* Desktop nav: lists inline, menu button hidden */
@@ -585,8 +576,9 @@ a.card {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  white-space: nowrap;
   color: var(--color-muted);
   border-radius: var(--radius-control);
 }

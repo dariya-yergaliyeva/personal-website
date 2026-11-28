@@ -1,3 +1,6 @@
+# No directory listings
+Options -Indexes
+
 # Force HTTPS
 RewriteEngine On
 RewriteCond %{HTTPS} !=on

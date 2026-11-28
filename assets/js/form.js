@@ -92,8 +92,9 @@
 
       if (firstInvalid) {
         if (status) {
-          status.textContent = t("err.summary");
+          status.textContent = "";
           status.className = "form__status form__status--error";
+          window.setTimeout(function () { status.textContent = t("err.summary"); }, 50);
         }
         firstInvalid.input.focus();
         return;
@@ -122,6 +123,8 @@
   function initCopyButton() {
     var button = document.querySelector("[data-copy-email]");
     if (!button) return;
+    if (!(navigator.clipboard && navigator.clipboard.writeText)) return;
+    button.hidden = false;
 
     button.addEventListener("click", function () {
       var email = button.getAttribute("data-copy-email");
@@ -132,9 +135,9 @@
           status.className = "form__status form__status--success";
         }
       }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(done);
-      }
+      navigator.clipboard.writeText(email).then(done, function () {
+        /* Permission refused: the address stays visible as text above the form */
+      });
     });
   }
 
