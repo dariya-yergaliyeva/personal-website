@@ -1,0 +1,45 @@
+flowchart LR
+%% docs/diagrams/components.mmd
+subgraph HOST["InfinityFree hosting - 24b031743.freedev.app"]
+HT[".htaccess<br/>HTTPS redirect, ErrorDocument 404"]
+ROOT["index.html<br/>root redirect page"]
+P404["404.html<br/>trilingual"]
+subgraph PAGES["Page templates - static HTML"]
+KK["/kk/*.html<br/>7 pages, lang=kk"]
+RU["/ru/*.html<br/>7 pages, lang=ru"]
+EN["/en/*.html<br/>7 pages, lang=en"]
+end
+subgraph ASSETS["/assets/ - shared"]
+CSS["css/style.css<br/>custom properties (tokens)"]
+NAV["js/nav.js<br/>mobile menu"]
+LANG["js/lang.js<br/>switcher, localStorage, root redirect"]
+FORM["js/form.js<br/>validation + mailto"]
+I18N["js/i18n/kk.js, ru.js, en.js<br/>validation and status messages"]
+ICONS["icons/icons.svg<br/>Bootstrap Icons sprite"]
+FONTS["fonts/*.woff2<br/>Noto Sans 400, 600"]
+LIC["licenses/<br/>MIT and OFL texts"]
+end
+end
+subgraph BROWSER["Visitor's browser"]
+LS[("localStorage<br/>key: lang")]
+MAIL["Email client<br/>(mailto handler)"]
+end
+EXT["GitHub, LinkedIn<br/>external profiles"]
+HT -.->|"serves over HTTPS"| PAGES
+HT -.->|"404 for unknown URLs"| P404
+PAGES -->|"link rel=stylesheet"| CSS
+ROOT -->|"link rel=stylesheet"| CSS
+P404 -->|"link rel=stylesheet"| CSS
+PAGES -->|"script defer"| NAV
+PAGES -->|"script defer"| LANG
+ROOT -->|"script defer"| LANG
+PAGES -->|"contact.html only"| I18N
+PAGES -->|"contact.html only"| FORM
+FORM -->|"reads messages"| I18N
+PAGES -->|"svg use"| ICONS
+CSS -->|"font-face"| FONTS
+ICONS -.->|"licence"| LIC
+FONTS -.->|"licence"| LIC
+LANG <-->|"getItem / setItem"| LS
+FORM -->|"mailto: CONTACT_EMAIL"| MAIL
+PAGES -->|"a href, rel=noopener noreferrer"| EXT

@@ -1,0 +1,34 @@
+sequenceDiagram
+%% docs/diagrams/seq-language-switch.mmd
+actor V as Visitor
+participant P as Page /en/subjects.html
+participant L as lang.js
+participant S as localStorage
+participant B as Browser
+participant H as InfinityFree server
+V->>P: Clicks switcher link "Қазақша" (href ../kk/subjects.html)
+P->>L: click event on [data-lang="kk"]
+L->>S: setItem("lang", "kk") inside try/catch
+S-->>L: saved (or error ignored)
+L-->>P: does not cancel the click
+P->>B: follow href
+B->>H: GET /kk/subjects.html
+H-->>B: 200 OK, static HTML with lang="kk"
+B-->>V: Kazakh Subjects page (title, meta and text in Kazakh)
+Note over V,H: Without JavaScript the link still works - only the saved choice is skipped
+V->>B: Later: opens https://24b031743.freedev.app/
+B->>H: GET /index.html
+H-->>B: 200 OK, root page with three plain language links
+B->>L: run lang.js (root mode)
+L->>S: getItem("lang")
+alt saved value is kk, ru or en
+S-->>L: "kk"
+L->>B: location.replace("kk/")
+else nothing saved
+S-->>L: null
+L->>L: first of navigator.languages matching kk, ru or en, else en
+L->>B: location.replace(chosen language + "/")
+end
+B->>H: GET /kk/index.html
+H-->>B: 200 OK
+B-->>V: Kazakh Home page

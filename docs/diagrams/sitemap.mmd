@@ -1,0 +1,47 @@
+flowchart TD
+%% docs/diagrams/sitemap.mmd
+ROOT["/index.html<br/>root page: language detection (lang.js)"]
+ANY(["any unknown URL"])
+E404["/404.html<br/>trilingual page not found"]
+ANY -->|".htaccess ErrorDocument 404"| E404
+ROOT -->|"saved choice, else browser language, else English"| EN_HOME
+ROOT --> RU_HOME
+ROOT --> KK_HOME
+subgraph EN["/en/ English"]
+EN_HOME["index.html<br/>Home"]
+EN_EDU["education.html<br/>Education"]
+EN_SUB["subjects.html<br/>Subjects"]
+EN_ACT["activities.html<br/>Activities"]
+EN_PRO["projects.html<br/>Projects"]
+EN_PLA["plans.html<br/>Future plans"]
+EN_CON["contact.html<br/>Contact"]
+EN_PRIV["privacy section<br/>(anchor: privacy)"]
+EN_HOME --> EN_EDU & EN_SUB & EN_ACT & EN_PRO & EN_PLA & EN_CON
+EN_CON --> EN_PRIV
+end
+subgraph RU["/ru/ Russian"]
+RU_HOME["index.html"]
+RU_EDU["education.html"]
+RU_SUB["subjects.html"]
+RU_ACT["activities.html"]
+RU_PRO["projects.html"]
+RU_PLA["plans.html"]
+RU_CON["contact.html"]
+RU_PRIV["privacy section"]
+RU_HOME --> RU_EDU & RU_SUB & RU_ACT & RU_PRO & RU_PLA & RU_CON
+RU_CON --> RU_PRIV
+end
+subgraph KK["/kk/ Kazakh"]
+KK_HOME["index.html"]
+KK_EDU["education.html"]
+KK_SUB["subjects.html"]
+KK_ACT["activities.html"]
+KK_PRO["projects.html"]
+KK_PLA["plans.html"]
+KK_CON["contact.html"]
+KK_PRIV["privacy section"]
+KK_HOME --> KK_EDU & KK_SUB & KK_ACT & KK_PRO & KK_PLA & KK_CON
+KK_CON --> KK_PRIV
+end
+EN_SUB <-.->|"language switcher (same file name)"| KK_SUB
+EN_SUB <-.->|"language switcher"| RU_SUB

@@ -1,0 +1,31 @@
+sequenceDiagram
+%% docs/diagrams/seq-contact-form.mmd
+actor V as Visitor
+participant F as Contact form (contact.html)
+participant J as form.js
+participant I as i18n messages (en.js / ru.js / kk.js)
+participant B as Browser
+participant M as Visitor's email client
+V->>F: Fills Name and Email "dariya@", leaves Message empty, clicks Send message
+F->>J: submit event
+J->>J: preventDefault, trim values, validate all fields
+J->>I: look up err.email.invalid, err.message.required, err.summary
+I-->>J: texts in the page language (html lang)
+J->>F: show each message under its field, set aria-invalid and aria-describedby
+J->>F: announce err.summary in the aria-live region, focus first invalid field
+F-->>V: Errors visible and read by screen readers
+loop until every field is valid
+V->>F: Corrects a field
+F->>J: blur event
+J->>J: re-validate that field
+J->>F: clear or update its message
+end
+V->>F: Clicks Send message again
+F->>J: submit event
+J->>J: all fields valid
+J->>J: subject = mail.subject with name, body = mail.body, both encodeURIComponent
+J->>B: location.href = "mailto:CONTACT_EMAIL?subject=...&body=..."
+B->>M: open new message with To, Subject and Body filled in
+J->>F: show msg.opening in the aria-live status line
+V->>M: Reviews and sends the email (outside the website)
+Note over F,M: No data reaches InfinityFree or any third party. Without JavaScript the browser's built-in validation and the form's mailto action are used instead.
