@@ -1,0 +1,59 @@
+id,type,parent,text,priority,iteration
+FR-01,FR,,"Home page: name, short intro, language selector, links to all pages",high,1
+FR-02,FR,,Language switcher on every page opens the same page in the chosen language,high,1
+FR-03,FR,,"Remembers the chosen language (localStorage); the root URL opens the saved language, then the browser language, else English",medium,2
+FR-04,FR,,"Education: KBTU, major, 3rd year, School No. 159 named after I. Altynsarin",high,1
+FR-05,FR,,"Subjects: six completed subjects with descriptions, no grades",high,1
+FR-06,FR,,"Activities: hobbies, achievements, extracurricular activities",high,1
+FR-07,FR,,"Projects: research-oriented university system (GitHub link), rover ""in progress"", GitHub profile",high,1
+FR-08,FR,,"Future plans: Master's degree, then PhD in engineering",high,1
+FR-09,FR,,"Contact form (Name, Email, Message) opens the visitor's mail client via mailto",high,1
+FR-10,FR,,"Form validation on submit and on blur, messages in the page language, announced to screen readers",high,1
+FR-11,FR,,Dedicated email shown as text plus GitHub and LinkedIn; external links open in a new tab safely,high,1
+FR-12,FR,,"Privacy statement in 3 languages, linked from every footer",high,1
+FR-13,FR,,Below 1024 px the navigation collapses into a keyboard- and touch-operable menu button,high,1
+FR-14,FR,,"Localised metadata: lang, unique title, meta description, hreflang",high,1
+FR-15,FR,,"Footer with name, year, privacy link, contact links",medium,1
+FR-16,FR,,Custom trilingual 404 page,low,2
+FR-17,FR,,"Subtle animations, disabled with prefers-reduced-motion",low,2
+FR-18,FR,,"""Copy email"" button with a localised confirmation",low,2
+NFR-01,NFR,,Responsiveness: 320–1920 px with no horizontal scrolling; body text at least 16 px on mobile,high,1
+NFR-02,NFR,,Usability: Every page within 2 clicks; touch targets at least 44×44 px,high,1
+NFR-03,NFR,,Accessibility: WCAG 2.1 AA; Lighthouse Accessibility at least 95; skip link; visible focus,high,2
+NFR-04,NFR,,"Privacy: No phone, address, grades, IDs or personal email in page content; no cookies or trackers",high,1
+NFR-05,NFR,,"Security: HTTPS only with redirect; input trimmed, limited and encoded; no innerHTML with input",high,1
+NFR-06,NFR,,Performance: Lighthouse mobile Performance at least 90; LCP at most 2.5 s,medium,2
+NFR-07,NFR,,Maintainability: One shared CSS and JS set; no inline code; W3C 0 errors; public repository with README,high,1
+NFR-08,NFR,,Localisation: UTF-8; Kazakh letters correct; every string in all 3 languages,high,2
+NFR-09,NFR,,"Compatibility: Current Chrome, Firefox, Edge, Safari and mobile browsers; usable without JavaScript",high,1
+NFR-10,NFR,,Availability: Live on the HTTPS subdomain by 6 December 2026; 0 broken links,high,1
+NFR-11,NFR,,Content accuracy: Every fact traced to the owner-approved content file,high,1
+US-01,US,FR-02,"As a university instructor, I want to switch between Kazakh, Russian and English on any page, so that I can verify the site is fully trilingual",high,2
+AC-01,AC,US-01,"Given I am on the English Subjects page, When I select «Қазақша», Then the Kazakh Subjects page opens with lang=""kk"" and a Kazakh title.",high,2
+AC-02,AC,US-01,"Given any page in any language, When I review the navigation, buttons, footer, form labels and validation messages, Then all text is in that language except proper names and switcher labels.",high,2
+AC-03,AC,US-01,"Given I previously chose a language, When I open the root URL, Then the Home page in that language loads.",high,2
+US-02,US,FR-04,"As a graduate admissions officer, I want to see education and completed subjects with accurate descriptions, so that I can assess preparation for a Master's programme",high,1
+AC-04,AC,US-02,"Given I open the Education page, When it loads, Then I see KBTU, Computer Systems and Software, 3rd year, and School No. 159 named after I. Altynsarin, Almaty.",high,1
+AC-05,AC,US-02,"Given I open the Subjects page, When I read it, Then I see exactly six subjects, each with a description, and no grades.",high,1
+US-03,US,FR-07,"As a recruiter, I want to view projects with links to their code, so that I can evaluate practical skills",high,1
+AC-06,AC,US-03,"Given I am on the Projects page, When I click the research-oriented university system link, Then its GitHub repository opens in a new tab.",high,1
+AC-07,AC,US-03,"Given I am on the Projects page, When I view the rover entry, Then it is labelled ""in progress"" in the current language.",high,1
+US-04,US,FR-09,"As a visitor, I want a contact form that checks my input and opens my email client, so that I can send a correct message without extra effort",high,1
+AC-08,AC,US-04,"Given all fields are empty, When I press Send, Then the email client does not open, each field shows an error in the current language and focus moves to the first invalid field.",high,1
+AC-09,AC,US-04,"Given I typed ""dariya@"" in Email, When I leave the field, Then an invalid-email message appears in the current language.",high,1
+AC-10,AC,US-04,"Given all fields are valid, When I press Send, Then my email client opens with the dedicated address and the subject and body filled from my input.",high,1
+US-05,US,FR-13,"As a mobile visitor, I want the site to adapt to my screen, so that I can read and navigate without zooming",high,1
+AC-11,AC,US-05,"Given a 360 px wide screen, When I open any page, Then there is no horizontal scrolling and the navigation is collapsed behind a menu button.",high,1
+AC-12,AC,US-05,"Given the mobile menu is closed, When I tap the menu button, Then the menu opens, aria-expanded becomes ""true"" and every link is at least 44×44 px.",high,1
+US-06,US,FR-10,"As a keyboard or screen-reader user, I want to move through the site with the keyboard and hear meaningful labels, so that I can use it without a mouse",high,2
+AC-13,AC,US-06,"Given any page, When I press Tab once, Then a ""Skip to main content"" link appears, and further Tab presses move a visible focus indicator through all controls in order.",high,2
+AC-14,AC,US-06,"Given a screen reader on the Projects page, When it reaches an icon or link, Then it announces a meaningful name in the page language.",high,2
+US-07,US,FR-12,"As the site owner, I want only approved, non-sensitive information published, so that my privacy is protected",high,1
+AC-15,AC,US-07,"Given the deployed site, When a text search for phone numbers, addresses, grades and personal email runs, Then 0 matches are found.",high,1
+AC-16,AC,US-07,"Given any page, When I follow the footer privacy link, Then the privacy statement opens in the current language and says that form data is not stored, no cookies or trackers are used and only the language choice is kept in the browser.",high,1
+US-08,US,FR-06,"As a visitor, I want to read about hobbies, achievements and future plans, so that I understand the owner's interests and goals",high,1
+AC-17,AC,US-08,"Given I open the Activities page, When it loads, Then I see hiking, mountaineering, the second adult category in rhythmic gymnastics and graduation from art school after 11 years.",high,1
+AC-18,AC,US-08,"Given I open the Future plans page, When it loads, Then I see a Master's degree followed by a PhD in engineering.",high,1
+US-09,US,NFR-05,"As an instructor, I want the site to load securely and quickly, so that I can review it without warnings or delays",high,2
+AC-19,AC,US-09,"Given the http:// address, When I open it, Then I am redirected to https:// with a valid certificate and no mixed content.",high,2
+AC-20,AC,US-09,"Given a Lighthouse mobile run on Home, When it completes, Then Performance is at least 90 and Accessibility at least 95.",high,2

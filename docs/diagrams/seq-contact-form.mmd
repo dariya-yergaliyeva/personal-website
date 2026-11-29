@@ -24,7 +24,7 @@ V->>F: Clicks Send message again
 F->>J: submit event
 J->>J: all fields valid
 J->>J: subject = mail.subject with name, body = mail.body, both encodeURIComponent
-J->>B: location.href = "mailto:CONTACT_EMAIL?subject=...&body=..."
+J->>B: location.href = "mailto:dariya.yergaliyeva.site@gmail.com?subject=...&body=..."
 B->>M: open new message with To, Subject and Body filled in
 J->>F: show msg.opening in the aria-live status line
 V->>M: Reviews and sends the email (outside the website)
