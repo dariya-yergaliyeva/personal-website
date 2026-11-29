@@ -1,0 +1,10 @@
+URL: https://24b031743.freedev.app
+Commit: v1.0
+Test credentials: not required
+Known limitations:
+- The contact form opens the visitor's email program (mailto); without one, the address shown on the page is used.
+- InfinityFree bot protection blocks online tools that fetch pages by URL and adds a "?i=1" redirect.
+- The Bolt.new project cannot be edited further: the free plan's monthly token limit was reached.
+- The Kazakh text was reviewed by the owner only.
+- No manual screen-reader walkthrough; accessibility was checked with axe-core and Lighthouse.
+- Free hosting gives no uptime guarantee.
