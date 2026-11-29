@@ -50,8 +50,10 @@ Hosting credentials are never stored in the repository; `.gitignore` excludes FT
 | Edge on Windows and Safari on iPhone | Pass | T-26 |
 | User test on iPhone, 4 tasks | 4 of 4 completed | T-33 |
 | Root URL follows the browser language in a private window | Pass | T-03 |
+| http:// address redirects to https:// | Pass | T-37 |
+| Windows Narrator reads the Projects button | Pass | T-36 |
 
-Screenshots: `evidence/t21-edge-https.png`, `evidence/t22-lighthouse-*.png`, `evidence/t03-root-redirect-ru.png`.
+Screenshots: `evidence/t21-edge-https.png`, `evidence/t37-https-after-redirect.png`, `evidence/t36-narrator-view-on-github.png`, `evidence/t22-lighthouse-*.png`, `evidence/t03-root-redirect-ru.png`.
 
 ## Known limitations
 

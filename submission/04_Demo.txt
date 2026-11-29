@@ -6,5 +6,5 @@ Known limitations:
 - InfinityFree bot protection blocks online tools that fetch pages by URL and adds a "?i=1" redirect.
 - The Bolt.new project cannot be edited further: the free plan's monthly token limit was reached.
 - The Kazakh text was reviewed by the owner only.
-- No manual screen-reader walkthrough; accessibility was checked with axe-core and Lighthouse.
+- Only a short Windows Narrator check; no full screen-reader walkthrough. Accessibility was also checked with axe-core and Lighthouse.
 - Free hosting gives no uptime guarantee.

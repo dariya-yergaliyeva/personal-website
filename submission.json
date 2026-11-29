@@ -18,7 +18,7 @@
     "InfinityFree free hosting adds an anti-bot check (redirect to ?i=1), so online tools that fetch pages by URL cannot read the site; HTML was validated by file upload.",
     "The Bolt.new project can no longer be edited because the free plan's monthly token limit was reached; the full generated code is in this repository.",
     "The Kazakh text was reviewed by the owner only; a second native-speaker review is recommended.",
-    "No manual screen-reader walkthrough was done; accessible names were checked automatically with axe-core.",
+    "Only a short Windows Narrator check was done, not a full screen-reader walkthrough; accessible names were also checked with axe-core.",
     "Free hosting has no uptime guarantee; the full source is in GitHub for re-upload."
   ]
 }

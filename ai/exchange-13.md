@@ -47,7 +47,7 @@ The old evidence used other ID schemes (TC-NN, CR-NN, D-NN); they were renumbere
 
 ## Changes made
 
-Markers added to all 21 pages and the root page; `xmlns` removed; documentation rewritten to match the template; tests T-03, T-14, T-27, T-29, T-35 repeated on the local copy with new screenshots.
+Markers added to all 21 pages and the root page; `xmlns` removed; documentation rewritten to match the template; tests T-03, T-14, T-27, T-29, T-35 repeated on the local copy with new screenshots; after the new upload I ran T-36 (Narrator) and T-37 (http to https) on the live site.
 
 ## Verification sources
 
