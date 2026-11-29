@@ -1,0 +1,10 @@
+TSIS #01 static source checks - 2026-11-30 - src/ (21 pages, 404.html, index.html, assets)
+
+PASS  Navigation targets and aria-current on 21 pages
+PASS  lang, unique title, meta description, hreflang, switcher targets and current marker on 21 pages
+PASS  No foreign-language words on ru/kk pages; identical keys in en.js, ru.js, kk.js
+PASS  Every ru/kk text node equals an owner-approved string; no rejected Bolt wording
+PASS  0 broken internal links; external links open in a new tab with rel=noopener noreferrer; repository URL exact
+PASS  Private data search (phone, IIN, grades, addresses, personal and university email) in all site files
+
+Result: all checks passed

@@ -1,0 +1,64 @@
+TSIS #01 automated browser checks – 2026-11-30 – base http://localhost:8800
+
+1. Markers, metadata, images and 375 px layout on all 21 pages
+  PASS  /kk/index.html  "Дария Ерғалиева – ҚБТУ студенті, «Есептеу жүйелері және бағдарламалық қамтамасыз ету»"  sections=[intro]
+  PASS  /kk/education.html  "Білім – Дария Ерғалиева"  sections=[education]
+  PASS  /kk/subjects.html  "Оқып шыққан пәндер – Дария Ерғалиева"  sections=[subjects]
+  PASS  /kk/activities.html  "Қызығушылықтар мен жетістіктер – Дария Ерғалиева"  sections=[activities]
+  PASS  /kk/projects.html  "Жобалар – Дария Ерғалиева"  sections=[projects]
+  PASS  /kk/plans.html  "Болашақ жоспарлар – Дария Ерғалиева"  sections=[plans]
+  PASS  /kk/contact.html  "Байланыс – Дария Ерғалиева"  sections=[contact,privacy]
+  PASS  /ru/index.html  "Дария Ергалиева – студентка КБТУ, «Вычислительные системы и программное обеспечение»"  sections=[intro]
+  PASS  /ru/education.html  "Образование – Дария Ергалиева"  sections=[education]
+  PASS  /ru/subjects.html  "Пройденные дисциплины – Дария Ергалиева"  sections=[subjects]
+  PASS  /ru/activities.html  "Увлечения и достижения – Дария Ергалиева"  sections=[activities]
+  PASS  /ru/projects.html  "Проекты – Дария Ергалиева"  sections=[projects]
+  PASS  /ru/plans.html  "Планы на будущее – Дария Ергалиева"  sections=[plans]
+  PASS  /ru/contact.html  "Контакты – Дария Ергалиева"  sections=[contact,privacy]
+  PASS  /en/index.html  "Dariya Yergaliyeva – Computer Systems and Software student at KBTU"  sections=[intro]
+  PASS  /en/education.html  "Education – Dariya Yergaliyeva"  sections=[education]
+  PASS  /en/subjects.html  "Completed subjects – Dariya Yergaliyeva"  sections=[subjects]
+  PASS  /en/activities.html  "Activities and achievements – Dariya Yergaliyeva"  sections=[activities]
+  PASS  /en/projects.html  "Projects – Dariya Yergaliyeva"  sections=[projects]
+  PASS  /en/plans.html  "Future plans – Dariya Yergaliyeva"  sections=[plans]
+  PASS  /en/contact.html  "Contact – Dariya Yergaliyeva"  sections=[contact,privacy]
+  PASS  data-section blocks found: intro, education, subjects, activities, projects, plans, contact, privacy
+
+2. Switching language changes <html lang> (click each button from every language)
+  PASS  kk -> ru: <html lang="ru">, /ru/subjects.html
+  PASS  kk -> en: <html lang="en">, /en/subjects.html
+  PASS  ru -> kk: <html lang="kk">, /kk/subjects.html
+  PASS  ru -> en: <html lang="en">, /en/subjects.html
+  PASS  en -> kk: <html lang="kk">, /kk/subjects.html
+  PASS  en -> ru: <html lang="ru">, /ru/subjects.html
+
+3. Mobile menu button (375 px)
+  PASS  aria-expanded false -> true; menu visible: true
+
+4. Without JavaScript
+  PASS  root page shows 3 language links; mobile navigation visible without JS: true
+
+5. axe-core accessibility scan (WCAG 2.0/2.1 A and AA rules), 1366 px
+  PASS  /kk/index.html  18 rules passed
+  PASS  /kk/education.html  18 rules passed
+  PASS  /kk/subjects.html  18 rules passed
+  PASS  /kk/activities.html  19 rules passed
+  PASS  /kk/projects.html  18 rules passed
+  PASS  /kk/plans.html  18 rules passed
+  PASS  /kk/contact.html  23 rules passed
+  PASS  /ru/index.html  18 rules passed
+  PASS  /ru/education.html  18 rules passed
+  PASS  /ru/subjects.html  18 rules passed
+  PASS  /ru/activities.html  19 rules passed
+  PASS  /ru/projects.html  18 rules passed
+  PASS  /ru/plans.html  18 rules passed
+  PASS  /ru/contact.html  23 rules passed
+  PASS  /en/index.html  18 rules passed
+  PASS  /en/education.html  18 rules passed
+  PASS  /en/subjects.html  18 rules passed
+  PASS  /en/activities.html  19 rules passed
+  PASS  /en/projects.html  18 rules passed
+  PASS  /en/plans.html  18 rules passed
+  PASS  /en/contact.html  23 rules passed
+
+Result: all checks passed
