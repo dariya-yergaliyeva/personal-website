@@ -1,0 +1,24 @@
+{
+  "student_id": "24B031743",
+  "full_name": "Dariya Yergaliyeva",
+  "group": "",
+  "site_url": "https://24b031743.freedev.app",
+  "repo_url": "https://github.com/dariya-yergaliyeva/tsis01-24B031743",
+  "release_tag": "v1.0",
+  "vibe_platform": "Bolt.new",
+  "vibe_project_url": "https://bolt.new/~/sb1-ryba8dme",
+  "languages": [
+    "kk",
+    "ru",
+    "en"
+  ],
+  "has_auth": false,
+  "known_limitations": [
+    "The contact form uses mailto, so it needs an email program on the visitor's device; the address is also shown as text.",
+    "InfinityFree free hosting adds an anti-bot check (redirect to ?i=1), so online tools that fetch pages by URL cannot read the site; HTML was validated by file upload.",
+    "The Bolt.new project can no longer be edited because the free plan's monthly token limit was reached; the full generated code is in this repository.",
+    "The Kazakh text was reviewed by the owner only; a second native-speaker review is recommended.",
+    "No manual screen-reader walkthrough was done; accessible names were checked automatically with axe-core.",
+    "Free hosting has no uptime guarantee; the full source is in GitHub for re-upload."
+  ]
+}

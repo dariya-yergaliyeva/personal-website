@@ -1,44 +1,64 @@
-# Personal website — Dariya Yergaliyeva
+# TSIS #01 personal website
 
-Static personal website for the university assignment TSIS #01 (KBTU, Software Engineering).
-Three language versions (Kazakh, Russian, English) built from plain HTML, CSS and vanilla
-JavaScript, deployed as static files on InfinityFree (Apache).
+## Student
 
-Built with AI assistance (Bolt.new).
+- Name: Dariya Yergaliyeva
+- Student ID: 24B031743
+- Kazakh-British Technical University (KBTU), Computer Systems and Software, 3rd year
 
-## Structure
+## Links
+
+- Website (HTTPS): https://24b031743.freedev.app
+- Repository: https://github.com/dariya-yergaliyeva/tsis01-24B031743
+- Release tag: `v1.0`
+- Vibe coding platform: Bolt.new (free plan) – https://bolt.new/~/sb1-ryba8dme
+
+## Scope
+
+A static personal website in Kazakh, Russian and English with 7 pages per language:
+Home, Education, Subjects, Activities, Projects, Future plans and Contact (with a
+privacy statement). It has a language switcher on every page, a responsive layout with
+a mobile menu, and a contact form that validates input and opens the visitor's own
+email program (mailto). There is no login, no database and no server-side code.
+
+The site was generated with Bolt.new from a prompt built on the requirements and design
+in `docs/`, then reviewed, corrected and tested. The full process is documented in
+`docs/` and `ai/`.
+
+## How to run
+
+The site is plain files with no build step.
+
+- Local preview: from the `src/` folder run `python -m http.server 8000` (or
+  `npx serve .`) and open http://localhost:8000/en/.
+- Deploy: upload the **contents** of `src/` (including the hidden `.htaccess`) into
+  `htdocs/` on InfinityFree with the File Manager or FTP. Keep the folder structure.
+- After upload, open https://24b031743.freedev.app in all three languages on desktop
+  and on a phone.
+
+## Repository map
 
 ```
-/index.html                  language chooser (root): JS redirect + plain links
-/404.html                    page not found (served for any missing URL via .htaccess)
-/.htaccess                   HTTPS redirect, 404 error document, UTF-8 charset
-/en/  /ru/  /kk/             language versions: index, education, subjects,
-                             activities, projects, plans, contact
-/assets/css/style.css        all styles, design tokens as CSS custom properties
-/assets/js/nav.js            mobile menu toggle
-/assets/js/lang.js           language switcher memory + root redirect
-/assets/js/form.js           contact form validation + mailto
-/assets/js/i18n/en|ru|kk.js  form/menu messages per language
-/assets/licenses/            third-party licence texts
-/docs/                       diagrams
+README.md              this file
+AGENTS.md              instructions for AI agents: scope, commands, conventions, acceptance criteria
+LICENSES.md            source, owner and licence of every reused item
+submission.json        data for the submission form
+src/                   website files exactly as uploaded to htdocs
+  .htaccess            HTTPS redirect, 404 page, UTF-8
+  index.html           root page: language choice (saved, then browser language) + 3 links
+  404.html             page not found in kk, ru and en
+  kk/ ru/ en/          index, education, subjects, activities, projects, plans, contact
+  assets/css/          style.css (design tokens as CSS custom properties)
+  assets/js/           nav.js (menu), lang.js (switcher), form.js (validation + mailto),
+                       i18n/kk.js, ru.js, en.js (messages with identical keys)
+  assets/licenses/     Bootstrap Icons MIT licence
+docs/                  T1–T8 working documents, requirements.csv, tests.csv
+  diagrams/            Mermaid sources, rendered diagrams, wireframes
+  evidence/            screenshots, initial prompt, first output, AI outputs, check logs
+ai/                    exchange-01.md … exchange-13.md (prompts and responses)
+submission/            01_Report.pdf, 02_Source.txt, 03_AI_Evidence.pdf, 04_Demo.txt,
+                       05_presentation.pptx
 ```
 
-## Editing content
-
-- Each language lives in its own folder (`/en/`, `/ru/`, `/kk/`); all three must stay in
-  sync page for page. Edit the HTML text directly — there is no build step.
-- Design tokens (colors, spacing, font sizes) are CSS custom properties at the top of
-  `/assets/css/style.css`.
-- Form and menu messages live in `/assets/js/i18n/<lang>.js` under fixed keys.
-- The contact form opens the visitor's email program (mailto). Nothing is stored.
-
-## Deploying to InfinityFree
-
-1. Upload every file and folder to `htdocs/` by FTP, keeping the structure.
-2. Make sure `.htaccess` is uploaded too (hidden file — enable showing hidden files).
-3. No build step, no database, no PHP: everything is plain static files.
-
-## Licences
-
-- Icons: Bootstrap Icons, MIT licence — see `assets/licenses/bootstrap-icons-LICENSE.txt`.
-- Everything else: the site author's own content.
+> This repository is public. Never commit passwords, tokens, test logins or private data.
+> Every hosting platform and public URL used in this project must work over HTTPS.

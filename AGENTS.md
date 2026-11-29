@@ -6,7 +6,13 @@ Personal static website of Dariya Yergaliyeva, student project TSIS #01
 (KBTU, Software Engineering). Three languages: Kazakh (`/kk/`), Russian (`/ru/`),
 English (`/en/`). Deployed by FTP as plain files on InfinityFree (Apache).
 
-## File structure
+## Commands
+
+- Preview locally: `cd src && python -m http.server 8000`, then open http://localhost:8000/en/.
+- Deploy: upload the contents of `src/` (with `.htaccess`) to InfinityFree `htdocs/`.
+- Release: `git tag v1.0 && git push origin v1.0`; the SHA is `git rev-parse v1.0`.
+
+## File structure (all paths below are inside `src/`)
 
 ```
 /index.html                  root language chooser (JS redirect + plain links)
@@ -19,7 +25,6 @@ English (`/en/`). Deployed by FTP as plain files on InfinityFree (Apache).
 /assets/js/lang.js           language switcher + root redirect
 /assets/js/form.js           contact form validation + mailto
 /assets/js/i18n/en|ru|kk.js  message dictionaries, same keys in all files
-/docs/                       diagrams
 ```
 
 ## Conventions and rules
@@ -35,13 +40,19 @@ English (`/en/`). Deployed by FTP as plain files on InfinityFree (Apache).
 - Contact email (dariya.yergaliyeva.site@gmail.com) is written out on purpose in
   /en/, /ru/, /kk/ contact.html (visible text, form action, copy button) and in
   assets/js/form.js. When it changes, update all four files in one commit.
+- Automated-check markers must stay on every page: `data-testid="lang-kk"`,
+  `"lang-ru"`, `"lang-en"` on the language links, `data-testid="menu"` on the menu
+  button, and `data-section` on the content blocks (intro, education, subjects,
+  activities, projects, plans, contact, privacy).
+- Inline SVG icons have no `xmlns` attribute (not needed in HTML) so that no
+  `http://` URL appears in the pages.
 - Mobile menu: links stay visible without JavaScript; `nav.js` adds the `js`
   class and shows the menu button.
 - No inline styles, no inline scripts, no `innerHTML` with user input.
 - All three languages must stay in sync: same pages, same structure, same keys
   in the i18n files. Any new page appears in all three languages at once.
 - Do not invent facts. Content is only what the user has provided. Never add
-  phone numbers, addresses, grades, documents or student ID.
+  phone numbers, addresses, grades, documents or the student ID to page content.
 - Icons are inline SVG copied from Bootstrap Icons (MIT); keep the licence file
   in `/assets/licenses/`.
 
@@ -71,5 +82,9 @@ English (`/en/`). Deployed by FTP as plain files on InfinityFree (Apache).
    body built from the i18n file.
 5. Root page redirects by saved choice, then browser languages, then `/en/`;
    without JS it shows three plain links.
-6. No phone number, address, grades, documents or student ID anywhere.
+6. No phone number, address, grades, documents or student ID in page content.
+8. Every page has the `data-testid` and `data-section` markers listed above; switching language changes `<html lang>`.
 7. No placeholder text, no invented facts, no unused files or dependencies.
+
+- Public repository: no secrets or private data.
+- All hosting platforms, URLs and assets use HTTPS.
