@@ -94,19 +94,19 @@ git commit -m "Apply approved RU/KK content, trilingual 404 and hreflang fix to 
 
 B – ru/projects.html:39–40 (same pattern for activities, contact, plans):
 
-<a class="lang-switch__link" href="/ru/projects.html" lang="ru" hreflang="ru" data-lang="ru" aria-current="true">Русский</a>
+&lt;a class="lang-switch__link" href="/ru/projects.html" lang="ru" hreflang="ru" data-lang="ru" aria-current="true"&gt;Русский&lt;/a&gt;
 
-<a class="lang-switch__link" href="/en/projects.html" lang="en" hreflang="en" data-lang="en">English</a>
+&lt;a class="lang-switch__link" href="/en/projects.html" lang="en" hreflang="en" data-lang="en"&gt;English&lt;/a&gt;
 
 C – ru/projects.html:10 (and the other 5 pages):
 
-<link rel="alternate" hreflang="en" href="../en/projects.html">
+&lt;link rel="alternate" hreflang="en" href="../en/projects.html"&gt;
 
 D – Mobile navigation with JavaScript off (CR-04):
 
-<!-- every page: add hidden to the button -->
+&lt;!-- every page: add hidden to the button --&gt;
 
-<button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="…" hidden>
+&lt;button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="…" hidden&gt;
 
 
 
@@ -146,13 +146,13 @@ color: var(--color-muted); border-radius: var(--radius-control);
 
 G – en/contact.html:8–11 (pattern for all 21 pages):
 
-<link rel="alternate" hreflang="kk" href="https://24b031743.freedev.app/kk/contact.html">
+&lt;link rel="alternate" hreflang="kk" href="https://24b031743.freedev.app/kk/contact.html"&gt;
 
-<link rel="alternate" hreflang="ru" href="https://24b031743.freedev.app/ru/contact.html">
+&lt;link rel="alternate" hreflang="ru" href="https://24b031743.freedev.app/ru/contact.html"&gt;
 
-<link rel="alternate" hreflang="en" href="https://24b031743.freedev.app/en/contact.html">
+&lt;link rel="alternate" hreflang="en" href="https://24b031743.freedev.app/en/contact.html"&gt;
 
-<link rel="alternate" hreflang="x-default" href="https://24b031743.freedev.app/">
+&lt;link rel="alternate" hreflang="x-default" href="https://24b031743.freedev.app/"&gt;
 
 H – form.js (CR-11):
 
@@ -170,7 +170,7 @@ status.textContent = t("msg.opening", { email: address });
 
 I – Copy email (CR-12):
 
-<button class="button button--secondary" type="button" data-copy-email="…" hidden>
+&lt;button class="button button--secondary" type="button" data-copy-email="…" hidden&gt;
 
 
 
@@ -192,9 +192,9 @@ window.setTimeout(function () { status.textContent = t("err.summary"); }, 50);
 
 K – en/projects.html card texts (CR-14):
 
-<p class="card__text">A university platform for staff, students and teachers, developed as a team project and published on GitHub.</p>
+&lt;p class="card__text"&gt;A university platform for staff, students and teachers, developed as a team project and published on GitHub.&lt;/p&gt;
 
-<p class="card__text">I am currently building an autonomous rover using ROS (Robot Operating System), a Raspberry Pi and an NVIDIA Jetson.</p>
+&lt;p class="card__text"&gt;I am currently building an autonomous rover using ROS (Robot Operating System), a Raspberry Pi and an NVIDIA Jetson.&lt;/p&gt;
 
 3. Requirements status
 
@@ -224,7 +224,7 @@ NFR-07 Maintainability: not met yet, because of CR-08, CR-09 and CR-11.
 
 lang.js: both localStorage calls are in try/catch, the saved value is checked against kk/ru/en, browser-language matching handles tags like ru-RU, and the switcher links work with JavaScript off.
 
-Every page: one <h1>, a skip link that appears on focus, the correct <html lang>, meta charset="utf-8", a unique title and meta description, and no inline styles, scripts or on… handlers.
+Every page: one &lt;h1&gt;, a skip link that appears on focus, the correct &lt;html lang&gt;, meta charset="utf-8", a unique title and meta description, and no inline styles, scripts or on… handlers.
 
 Contact form: with JavaScript off it uses the browser's built-in checks and action="mailto:…", and novalidate is added only by JavaScript. The status message is a role="status" live region.
 
