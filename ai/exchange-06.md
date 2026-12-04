@@ -1,5 +1,5 @@
 ---
-id: exchange-06
+id: 6
 date: 2026-11-29
 tool: Bolt.new
 model: not shown by Bolt (free plan)

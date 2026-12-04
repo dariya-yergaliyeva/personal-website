@@ -1,5 +1,5 @@
 ---
-id: exchange-02
+id: 2
 date: 2026-11-28
 tool: Claude (claude.ai)
 model: Claude Opus 5.5
